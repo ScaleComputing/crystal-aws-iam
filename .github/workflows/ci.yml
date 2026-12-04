@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: crystal-lang/install-crystal@v1
+      - name: Format
+        run: crystal tool format --check src spec
+      - name: Install ameba
+        run: |
+          git clone --depth 1 --branch v1.7.0 https://github.com/crystal-ameba/ameba.git "$RUNNER_TEMP/ameba"
+          make -C "$RUNNER_TEMP/ameba"
+          echo "$RUNNER_TEMP/ameba/bin" >> "$GITHUB_PATH"
+      - name: Ameba
+        run: ameba
+
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: crystal-lang/install-crystal@v1
+      - name: Spec
+        run: crystal spec

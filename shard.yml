@@ -1,0 +1,14 @@
+name: aws-iam
+version: 0.1.0
+
+description: |
+  Prepares an AWS IAM auth method login for OpenBao and Vault: AWS credentials
+  from the environment or the ECS container endpoint, and a SigV4-signed
+  sts:GetCallerIdentity request.
+
+authors:
+  - Hugo Parente Lima <hugo@scalecomputing.com>
+
+crystal: ">= 1.16.0"
+
+license: MIT

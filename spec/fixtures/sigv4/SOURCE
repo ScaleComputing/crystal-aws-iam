@@ -1,0 +1,9 @@
+AWS Signature Version 4 test suite vectors, copied verbatim from
+https://github.com/awslabs/aws-c-auth/tree/fb4ec3c199bacbb7872853eb4c574dd2de9267a2/tests/aws-signing-test-suite/v4
+(Apache License 2.0, Copyright Amazon.com, Inc. or its affiliates).
+
+Only the header-signing files are kept: request.txt, context.json,
+header-canonical-request.txt, header-string-to-sign.txt, header-signature.txt.
+
+Left out, out of scope: the *-unnormalized vectors (S3-style paths) and
+post-sts-header-after (omit_session_token).
